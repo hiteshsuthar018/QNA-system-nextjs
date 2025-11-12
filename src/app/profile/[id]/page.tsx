@@ -1,6 +1,5 @@
 
-import React from 'react'
-
+import React from 'react';
 const profile = async ({params}:any) => {
       const {id} = await params;
   return (

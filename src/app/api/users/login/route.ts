@@ -19,12 +19,18 @@ export async function POST(request:NextRequest){
             message:"user not avaible with these email"
         },{status:500});
       }
+      // if(!user?.isVerified){
+      //    return NextResponse.json({
+      //       message:"User not verified"
+      //   },{status:401});
+      // }
       const comparePassword = await bcryptjs.compare(password,user.password);
       console.log(comparePassword);
+      
       if(!comparePassword){
         return NextResponse.json({
             message:"password is wrong"
-        },{status:500});
+        },{status:402});
       }
       const response = NextResponse.json({
         message:"user logged in successfully"
